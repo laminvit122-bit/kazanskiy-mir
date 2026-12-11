@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Prepare web project
+      - name: Prepare project
         run: |
           mkdir -p www
           cp index.html style.css script.js game.js www/
@@ -36,8 +36,7 @@ jobs:
           {
             "name": "kazanskiy-mir",
             "version": "1.0.0",
-            "description": "Kazanskiy Mir mobile game",
-            "scripts": {},
+            "description": "Kazanskiy Mir",
             "dependencies": {
               "@capacitor/core": "^7.0.0",
               "@capacitor/android": "^7.0.0"
@@ -62,6 +61,24 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Set landscape orientation
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          path = "android/app/src/main/AndroidManifest.xml"
+          tree = ET.parse(path)
+          root = tree.getroot()
+
+          ns = "{http://schemas.android.com/apk/res/android}"
+
+          for activity in root.findall(".//activity"):
+              if activity.get(ns + "name") == ".MainActivity":
+                  activity.set(ns + "screenOrientation", "landscape")
+
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
 
       - name: Build APK
         run: |

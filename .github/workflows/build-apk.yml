@@ -30,7 +30,7 @@ jobs:
       - name: Prepare project
         run: |
           mkdir -p www
-          cp index.html style.css script.js game.js www/
+          cp index.html style.css game.js www/
 
           cat > package.json <<'EOF'
           {
@@ -69,15 +69,19 @@ jobs:
 
           path = "android/app/src/main/AndroidManifest.xml"
 
-          with open(path, "r", encoding="utf-8") as f:
+          with open(path, encoding="utf-8") as f:
               xml = f.read()
 
-          pattern = r'(<activity\b(?=[^>]*\bandroid:name="[^"]*MainActivity")[^>]*)(/?>)'
+          pattern = r'<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*>'
 
           match = re.search(pattern, xml)
 
           if not match:
-              raise SystemExit("MainActivity not found in AndroidManifest.xml")
+              pattern = r'<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*/>'
+              match = re.search(pattern, xml)
+
+          if not match:
+              raise SystemExit("MainActivity not found")
 
           activity = match.group(0)
 
@@ -94,8 +98,6 @@ jobs:
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(xml)
-
-          print("Landscape orientation enabled")
           PY
 
       - name: Build APK

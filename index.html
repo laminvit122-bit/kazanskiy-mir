@@ -3,63 +3,58 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#101820">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111b23">
   <title>Казанский мир</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div id="mainMenu" class="screen">
-    <div class="background"></div>
-    <div class="menu-content">
+    <div class="menu-card">
       <div class="logo">КАЗАНСКИЙ<br><span>МИР</span></div>
-      <div class="subtitle">ИСТОРИЯ. ГОРОД. СУДЬБЫ.</div>
-      <div class="menu-buttons">
-        <button id="playButton" class="menu-button">ИГРАТЬ</button>
-        <button id="settingsButton" class="menu-button">НАСТРОЙКИ</button>
-        <button id="exitButton" class="menu-button">ВЫХОД</button>
-      </div>
-      <div class="version">ALPHA 0.2 · SANDBOX</div>
+      <p class="subtitle">ЗИМНИЙ ГОРОД · SANDBOX</p>
+      <button id="playButton">ИГРАТЬ</button>
+      <button id="settingsButton">НАСТРОЙКИ</button>
+      <button id="exitButton">ВЫХОД</button>
+      <small>ALPHA 0.3</small>
     </div>
   </div>
 
   <div id="modeMenu" class="screen hidden">
-    <div class="panel">
-      <h1>ВЫБОР РЕЖИМА</h1>
-      <button id="sandboxButton" class="menu-button">SANDBOX</button>
-      <button class="menu-button disabled-mode" data-coming="story">СЮЖЕТНАЯ ЛИНИЯ</button>
-      <button class="menu-button disabled-mode" data-coming="multiplayer">МУЛЬТИПЛЕЕР</button>
-      <button id="backButton" class="back-button">← НАЗАД</button>
+    <div class="menu-card">
+      <h2>ВЫБОР РЕЖИМА</h2>
+      <button id="sandboxButton">SANDBOX</button>
+      <button class="comingButton">СЮЖЕТНАЯ ЛИНИЯ</button>
+      <button class="comingButton">МУЛЬТИПЛЕЕР</button>
+      <button class="secondary" id="backButton">НАЗАД</button>
     </div>
   </div>
 
   <div id="settingsMenu" class="screen hidden">
-    <div class="panel">
-      <h1>НАСТРОЙКИ</h1>
-      <label class="setting-row">
-        <span>Качество графики</span>
+    <div class="menu-card">
+      <h2>НАСТРОЙКИ</h2>
+      <label>Графика
         <select id="graphicsQuality">
-          <option value="low">Низкое</option>
-          <option value="medium" selected>Среднее</option>
-          <option value="high">Высокое</option>
+          <option value="low">Низкая</option>
+          <option value="medium" selected>Средняя</option>
+          <option value="high">Высокая</option>
         </select>
       </label>
-      <label class="setting-row">
-        <span>Чувствительность камеры</span>
+      <label>Чувствительность камеры
         <input id="cameraSensitivity" type="range" min="1" max="10" value="5">
       </label>
-      <button id="settingsBackButton" class="back-button">← НАЗАД</button>
+      <button class="secondary" id="settingsBackButton">НАЗАД</button>
     </div>
   </div>
 
   <div id="gameScreen" class="hidden">
     <div id="gameCanvas"></div>
 
-    <div class="game-top">
+    <div class="top-bar">
       <div class="game-title">КАЗАНСКИЙ МИР</div>
-      <button id="cameraButton">КАМЕРА: 3 ЛИЦО</button>
-      <button id="pauseButton">МЕНЮ</button>
+      <button id="cameraButton">3 ЛИЦО</button>
+      <button id="pauseButton">ПАУЗА</button>
     </div>
 
     <div id="joystickArea">
@@ -68,20 +63,24 @@
       </div>
     </div>
 
-    <div class="camera-hint">ПАЛЕЦ ПО ПРАВОЙ ЧАСТИ ЭКРАНА — ПОВОРОТ КАМЕРЫ</div>
-    <div class="game-hint">ДЖОЙСТИК — ДВИЖЕНИЕ</div>
+    <div class="actions">
+      <button id="runButton">БЕГ</button>
+      <button id="jumpButton">ПРЫЖОК</button>
+      <button id="interactButton">ОБЩЕНИЕ</button>
+    </div>
+
+    <div class="hint">ЛЕВАЯ СТОРОНА — ДВИЖЕНИЕ · ПРАВАЯ — КАМЕРА</div>
+    <div id="message" class="message hidden"></div>
   </div>
 
   <div id="pauseMenu" class="screen hidden">
-    <div class="panel">
-      <h1>ПАУЗА</h1>
-      <button id="continueButton" class="menu-button">ПРОДОЛЖИТЬ</button>
-      <button id="returnMenuButton" class="menu-button">В ГЛАВНОЕ МЕНЮ</button>
+    <div class="menu-card">
+      <h2>ПАУЗА</h2>
+      <button id="continueButton">ПРОДОЛЖИТЬ</button>
+      <button id="returnMenuButton">ГЛАВНОЕ МЕНЮ</button>
     </div>
   </div>
 
-  <div id="notification" class="notification hidden"></div>
-
-  <script src="script.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>

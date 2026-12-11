@@ -1,0 +1,76 @@
+
+name: Build Kazanskiy Mir APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare web project
+        run: |
+          mkdir -p www
+          cp index.html style.css script.js game.js www/
+
+          cat > package.json <<'EOF'
+          {
+            "name": "kazanskiy-mir",
+            "version": "1.0.0",
+            "description": "Kazanskiy Mir mobile game",
+            "scripts": {},
+            "dependencies": {
+              "@capacitor/core": "^7.0.0",
+              "@capacitor/android": "^7.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^7.0.0"
+            }
+          }
+          EOF
+
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.kazanskiymir.game",
+            "appName": "Казанский мир",
+            "webDir": "www"
+          }
+          EOF
+
+          npm install
+
+      - name: Create Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kazanskiy-Mir-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

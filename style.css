@@ -9,7 +9,7 @@ html, body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #101820;
+  background: #111b23;
   color: white;
   font-family: Arial, sans-serif;
   touch-action: none;
@@ -21,6 +21,7 @@ button, select, input {
 
 button {
   cursor: pointer;
+  user-select: none;
 }
 
 .hidden {
@@ -31,143 +32,110 @@ button {
   position: fixed;
   inset: 0;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: linear-gradient(145deg, #17232d, #263d4b 55%, #101820);
-  z-index: 5;
-}
-
-.background {
-  position: absolute;
-  inset: 0;
+  justify-content: center;
+  z-index: 10;
   background:
-    linear-gradient(to top, rgba(8, 15, 21, .95), rgba(8, 15, 21, .15)),
-    radial-gradient(ellipse at 50% 30%, #718795 0%, #344b59 40%, #17232d 100%);
+    linear-gradient(145deg, #172832, #344e5d 55%, #101820);
 }
 
-.menu-content, .panel {
-  position: relative;
-  z-index: 1;
-  width: min(88%, 430px);
+.menu-card {
+  width: min(88%, 420px);
+  padding: 28px 22px;
   text-align: center;
-}
-
-.logo {
-  font-size: clamp(42px, 12vw, 68px);
-  font-weight: 900;
-  letter-spacing: 5px;
-  line-height: .95;
-  text-shadow: 0 5px 25px #000;
-}
-
-.logo span {
-  color: #a9d5ed;
-}
-
-.subtitle {
-  margin: 18px 0 40px;
-  color: #c0d0d9;
-  font-size: 11px;
-  letter-spacing: 4px;
-}
-
-.menu-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.menu-button {
-  width: 100%;
-  min-height: 52px;
-  border: 1px solid rgba(190, 220, 240, .35);
-  border-radius: 8px;
-  color: white;
-  background: rgba(25, 44, 57, .88);
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  transition: .2s;
-}
-
-.menu-button:active {
-  transform: scale(.97);
-  background: #42677c;
-}
-
-.version {
-  margin-top: 30px;
-  color: #8297a5;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.panel {
-  padding: 26px 22px;
-  border: 1px solid rgba(190, 220, 240, .2);
-  border-radius: 14px;
-  background: rgba(13, 25, 34, .96);
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  background: #101c25ed;
   box-shadow: 0 20px 70px #0008;
 }
 
-.panel h1 {
-  margin: 0 0 25px;
-  font-size: 22px;
+.logo {
+  font-size: clamp(42px, 11vw, 65px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: #a9d8ef;
+}
+
+.subtitle {
+  margin: 18px 0 32px;
+  color: #aebfca;
+  font-size: 10px;
   letter-spacing: 3px;
 }
 
-.panel .menu-button {
-  margin-bottom: 10px;
+.menu-card h2 {
+  margin: 0 0 24px;
+  letter-spacing: 3px;
 }
 
-.disabled-mode {
-  opacity: .55;
-}
-
-.back-button {
-  margin-top: 12px;
-  padding: 12px 20px;
-  border: 0;
-  background: transparent;
-  color: #a9d5ed;
+.menu-card button {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin: 10px 0;
+  border: 1px solid #ffffff35;
+  border-radius: 8px;
+  background: #263e4e;
+  color: white;
+  font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
-.setting-row {
+.menu-card button:active,
+.actions button:active {
+  transform: scale(.96);
+  background: #52758a;
+}
+
+.menu-card .secondary {
+  background: transparent;
+  color: #a9d8ef;
+}
+
+.menu-card small {
+  display: block;
+  margin-top: 24px;
+  color: #8094a1;
+  letter-spacing: 2px;
+}
+
+.menu-card label {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  text-align: left;
   margin: 20px 0;
+  text-align: left;
   color: #cbd8df;
 }
 
-.setting-row select {
+.menu-card select {
   padding: 12px;
+  border: 1px solid #526b7b;
   border-radius: 6px;
   color: white;
-  background: #263d4b;
-  border: 1px solid #526b7b;
+  background: #263e4e;
 }
 
-.setting-row input {
+.menu-card input {
   width: 100%;
-  accent-color: #a9d5ed;
+  accent-color: #a9d8ef;
 }
 
 #gameScreen {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #a9bdc9;
-  touch-action: none;
+  background: #aabdc8;
 }
 
 #gameCanvas {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   touch-action: none;
 }
 
@@ -178,9 +146,9 @@ button {
   touch-action: none;
 }
 
-.game-top {
+.top-bar {
   position: absolute;
-  top: max(10px, env(safe-area-inset-top));
+  top: 10px;
   left: 12px;
   right: 12px;
   display: flex;
@@ -190,22 +158,22 @@ button {
   pointer-events: none;
 }
 
-.game-top button {
+.top-bar button {
   pointer-events: auto;
-  padding: 10px 12px;
-  border: 1px solid #ffffff55;
-  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #ffffff50;
+  border-radius: 7px;
   color: white;
-  background: #101820cc;
+  background: #101820d9;
   font-size: 10px;
   font-weight: bold;
 }
 
 .game-title {
   margin-right: auto;
-  padding: 10px;
-  border-radius: 6px;
-  background: #101820bb;
+  padding: 12px;
+  border-radius: 7px;
+  background: #101820c9;
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 1px;
@@ -214,7 +182,7 @@ button {
 #joystickArea {
   position: absolute;
   left: 18px;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: 18px;
   width: 135px;
   height: 135px;
   z-index: 4;
@@ -223,59 +191,80 @@ button {
 
 #joystickBase {
   position: absolute;
+  top: 7px;
+  left: 7px;
   width: 120px;
   height: 120px;
-  left: 7px;
-  top: 7px;
-  border-radius: 50%;
   border: 2px solid #ffffff70;
+  border-radius: 50%;
   background: #182b3880;
 }
 
 #joystickKnob {
   position: absolute;
+  top: 32px;
+  left: 32px;
   width: 52px;
   height: 52px;
-  left: 32px;
-  top: 32px;
+  border: 2px solid white;
   border-radius: 50%;
   background: #d8eaf4dd;
-  border: 2px solid white;
   pointer-events: none;
 }
 
-.game-hint, .camera-hint {
+.actions {
   position: absolute;
-  right: 14px;
-  bottom: 18px;
-  padding: 9px 11px;
+  right: 18px;
+  bottom: 24px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.actions button {
+  width: 76px;
+  height: 55px;
+  border: 1px solid #ffffff70;
+  border-radius: 12px;
+  color: white;
+  background: #172b3ddd;
+  font-size: 10px;
+  font-weight: bold;
+  touch-action: none;
+}
+
+.actions button.active {
+  background: #52758a;
+  border-color: white;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 8px 10px;
   border-radius: 6px;
   background: #10182099;
-  color: white;
+  color: #e5edf2;
   font-size: 9px;
-  z-index: 2;
+  white-space: nowrap;
   pointer-events: none;
 }
 
-.camera-hint {
-  bottom: 48px;
-  color: #dcebf3;
-  opacity: .8;
-}
-
-.notification {
-  position: fixed;
+.message {
+  position: absolute;
   left: 50%;
-  bottom: 12%;
+  top: 75px;
   transform: translateX(-50%);
-  padding: 14px 20px;
-  border: 1px solid #ffffff40;
+  padding: 12px 18px;
+  border: 1px solid #ffffff50;
   border-radius: 8px;
-  background: #101820ed;
+  background: #101820eF;
   color: white;
-  z-index: 20;
   text-align: center;
-  max-width: 90%;
+  z-index: 8;
+  max-width: 85%;
 }
 
 @media (orientation: portrait) {
@@ -283,43 +272,31 @@ button {
     content: "ПОВЕРНИТЕ ТЕЛЕФОН ГОРИЗОНТАЛЬНО";
     position: absolute;
     inset: 0;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
     padding: 25px;
     background: #101820;
     color: white;
+    text-align: center;
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 2px;
-    font-size: 17px;
   }
 }
 
-@media (max-height: 420px) {
+@media (max-height: 430px) {
   #joystickArea {
     transform: scale(.82);
     transform-origin: bottom left;
   }
 
-  .game-hint {
+  .actions {
+    bottom: 12px;
+  }
+
+  .hint {
     display: none;
-  }
-
-  .logo {
-    font-size: 38px;
-  }
-
-  .subtitle {
-    margin: 8px 0 15px;
-  }
-
-  .menu-button {
-    min-height: 40px;
-  }
-
-  .version {
-    margin-top: 14px;
   }
 }

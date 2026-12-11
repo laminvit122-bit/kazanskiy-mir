@@ -4,12 +4,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
   background: #101820;
   color: white;
   font-family: Arial, sans-serif;
-  overflow: hidden;
   touch-action: none;
 }
 
@@ -63,7 +65,7 @@ button {
 }
 
 .subtitle {
-  margin: 18px 0 55px;
+  margin: 18px 0 40px;
   color: #c0d0d9;
   font-size: 11px;
   letter-spacing: 4px;
@@ -77,12 +79,12 @@ button {
 
 .menu-button {
   width: 100%;
-  min-height: 55px;
+  min-height: 52px;
   border: 1px solid rgba(190, 220, 240, .35);
   border-radius: 8px;
   color: white;
-  background: rgba(25, 44, 57, .82);
-  font-size: 15px;
+  background: rgba(25, 44, 57, .88);
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 2px;
   transition: .2s;
@@ -94,28 +96,28 @@ button {
 }
 
 .version {
-  margin-top: 45px;
+  margin-top: 30px;
   color: #8297a5;
   font-size: 10px;
   letter-spacing: 2px;
 }
 
 .panel {
-  padding: 28px 22px;
+  padding: 26px 22px;
   border: 1px solid rgba(190, 220, 240, .2);
   border-radius: 14px;
-  background: rgba(13, 25, 34, .94);
+  background: rgba(13, 25, 34, .96);
   box-shadow: 0 20px 70px #0008;
 }
 
 .panel h1 {
-  margin: 0 0 30px;
-  font-size: 23px;
+  margin: 0 0 25px;
+  font-size: 22px;
   letter-spacing: 3px;
 }
 
 .panel .menu-button {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .disabled-mode {
@@ -123,7 +125,7 @@ button {
 }
 
 .back-button {
-  margin-top: 15px;
+  margin-top: 12px;
   padding: 12px 20px;
   border: 0;
   background: transparent;
@@ -137,7 +139,7 @@ button {
   flex-direction: column;
   gap: 12px;
   text-align: left;
-  margin: 22px 0;
+  margin: 20px 0;
   color: #cbd8df;
 }
 
@@ -157,30 +159,46 @@ button {
 #gameScreen {
   position: fixed;
   inset: 0;
-  background: #b8cbd5;
   overflow: hidden;
+  background: #a9bdc9;
+  touch-action: none;
 }
 
 #gameCanvas {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  touch-action: none;
 }
 
 #gameCanvas canvas {
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 .game-top {
   position: absolute;
-  top: 12px;
+  top: max(10px, env(safe-area-inset-top));
   left: 12px;
   right: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
-  z-index: 2;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.game-top button {
+  pointer-events: auto;
+  padding: 10px 12px;
+  border: 1px solid #ffffff55;
+  border-radius: 6px;
+  color: white;
+  background: #101820cc;
+  font-size: 10px;
+  font-weight: bold;
 }
 
 .game-title {
@@ -193,32 +211,22 @@ button {
   letter-spacing: 1px;
 }
 
-.game-top button {
-  padding: 10px;
-  border: 1px solid #ffffff55;
-  border-radius: 6px;
-  color: white;
-  background: #101820bb;
-  font-size: 10px;
-  font-weight: bold;
-}
-
 #joystickArea {
   position: absolute;
-  left: 20px;
-  bottom: 25px;
-  width: 145px;
-  height: 145px;
-  z-index: 3;
+  left: 18px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 135px;
+  height: 135px;
+  z-index: 4;
   touch-action: none;
 }
 
 #joystickBase {
   position: absolute;
-  width: 125px;
-  height: 125px;
-  left: 10px;
-  top: 10px;
+  width: 120px;
+  height: 120px;
+  left: 7px;
+  top: 7px;
   border-radius: 50%;
   border: 2px solid #ffffff70;
   background: #182b3880;
@@ -226,25 +234,33 @@ button {
 
 #joystickKnob {
   position: absolute;
-  width: 53px;
-  height: 53px;
-  left: 34px;
-  top: 34px;
+  width: 52px;
+  height: 52px;
+  left: 32px;
+  top: 32px;
   border-radius: 50%;
-  background: #d8eaf4cc;
+  background: #d8eaf4dd;
   border: 2px solid white;
+  pointer-events: none;
 }
 
-.game-hint {
+.game-hint, .camera-hint {
   position: absolute;
-  right: 15px;
-  bottom: 25px;
-  padding: 10px;
+  right: 14px;
+  bottom: 18px;
+  padding: 9px 11px;
   border-radius: 6px;
   background: #10182099;
   color: white;
-  font-size: 10px;
+  font-size: 9px;
   z-index: 2;
+  pointer-events: none;
+}
+
+.camera-hint {
+  bottom: 48px;
+  color: #dcebf3;
+  opacity: .8;
 }
 
 .notification {
@@ -262,7 +278,35 @@ button {
   max-width: 90%;
 }
 
-@media (max-height: 500px) {
+@media (orientation: portrait) {
+  #gameScreen::after {
+    content: "ПОВЕРНИТЕ ТЕЛЕФОН ГОРИЗОНТАЛЬНО";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background: #101820;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 17px;
+  }
+}
+
+@media (max-height: 420px) {
+  #joystickArea {
+    transform: scale(.82);
+    transform-origin: bottom left;
+  }
+
+  .game-hint {
+    display: none;
+  }
+
   .logo {
     font-size: 38px;
   }
@@ -272,10 +316,10 @@ button {
   }
 
   .menu-button {
-    min-height: 42px;
+    min-height: 40px;
   }
 
   .version {
-    margin-top: 15px;
+    margin-top: 14px;
   }
 }

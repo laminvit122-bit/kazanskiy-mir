@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>Казанский мир</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="mainMenu" class="screen">
+    <div class="background"></div>
+    <div class="menu-content">
+      <div class="logo">КАЗАНСКИЙ<br><span>МИР</span></div>
+      <div class="subtitle">ИСТОРИЯ. ГОРОД. СУДЬБЫ.</div>
+
+      <div class="menu-buttons">
+        <button id="playButton" class="menu-button">ИГРАТЬ</button>
+        <button id="settingsButton" class="menu-button">НАСТРОЙКИ</button>
+        <button id="exitButton" class="menu-button">ВЫХОД</button>
+      </div>
+
+      <div class="version">ALPHA 0.1 · SANDBOX</div>
+    </div>
+  </div>
+
+  <div id="modeMenu" class="screen hidden">
+    <div class="panel">
+      <h1>ВЫБОР РЕЖИМА</h1>
+      <button id="sandboxButton" class="menu-button">SANDBOX</button>
+      <button class="menu-button disabled-mode" data-coming="story">СЮЖЕТНАЯ ЛИНИЯ</button>
+      <button class="menu-button disabled-mode" data-coming="multiplayer">МУЛЬТИПЛЕЕР</button>
+      <button id="backButton" class="back-button">← НАЗАД</button>
+    </div>
+  </div>
+
+  <div id="settingsMenu" class="screen hidden">
+    <div class="panel">
+      <h1>НАСТРОЙКИ</h1>
+      <label class="setting-row">
+        <span>Качество графики</span>
+        <select id="graphicsQuality">
+          <option value="low">Низкое</option>
+          <option value="medium" selected>Среднее</option>
+          <option value="high">Высокое</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span>Чувствительность камеры</span>
+        <input id="cameraSensitivity" type="range" min="1" max="10" value="5">
+      </label>
+      <button id="settingsBackButton" class="back-button">← НАЗАД</button>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="hidden">
+    <div id="gameCanvas"></div>
+
+    <div class="game-top">
+      <div class="game-title">КАЗАНСКИЙ МИР</div>
+      <button id="cameraButton">КАМЕРА: 3 ЛИЦО</button>
+      <button id="pauseButton">МЕНЮ</button>
+    </div>
+
+    <div id="joystickArea">
+      <div id="joystickBase">
+        <div id="joystickKnob"></div>
+      </div>
+    </div>
+
+    <div class="game-hint">ПЕРЕМЕЩЕНИЕ — ДЖОЙСТИК</div>
+  </div>
+
+  <div id="pauseMenu" class="screen hidden">
+    <div class="panel">
+      <h1>ПАУЗА</h1>
+      <button id="continueButton" class="menu-button">ПРОДОЛЖИТЬ</button>
+      <button id="returnMenuButton" class="menu-button">В ГЛАВНОЕ МЕНЮ</button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

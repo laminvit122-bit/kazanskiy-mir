@@ -1,0 +1,281 @@
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+button, select, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #17232d, #263d4b 55%, #101820);
+  z-index: 5;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 15, 21, .95), rgba(8, 15, 21, .15)),
+    radial-gradient(ellipse at 50% 30%, #718795 0%, #344b59 40%, #17232d 100%);
+}
+
+.menu-content, .panel {
+  position: relative;
+  z-index: 1;
+  width: min(88%, 430px);
+  text-align: center;
+}
+
+.logo {
+  font-size: clamp(42px, 12vw, 68px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  line-height: .95;
+  text-shadow: 0 5px 25px #000;
+}
+
+.logo span {
+  color: #a9d5ed;
+}
+
+.subtitle {
+  margin: 18px 0 55px;
+  color: #c0d0d9;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.menu-button {
+  width: 100%;
+  min-height: 55px;
+  border: 1px solid rgba(190, 220, 240, .35);
+  border-radius: 8px;
+  color: white;
+  background: rgba(25, 44, 57, .82);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.menu-button:active {
+  transform: scale(.97);
+  background: #42677c;
+}
+
+.version {
+  margin-top: 45px;
+  color: #8297a5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  padding: 28px 22px;
+  border: 1px solid rgba(190, 220, 240, .2);
+  border-radius: 14px;
+  background: rgba(13, 25, 34, .94);
+  box-shadow: 0 20px 70px #0008;
+}
+
+.panel h1 {
+  margin: 0 0 30px;
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.panel .menu-button {
+  margin-bottom: 12px;
+}
+
+.disabled-mode {
+  opacity: .55;
+}
+
+.back-button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: 0;
+  background: transparent;
+  color: #a9d5ed;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin: 22px 0;
+  color: #cbd8df;
+}
+
+.setting-row select {
+  padding: 12px;
+  border-radius: 6px;
+  color: white;
+  background: #263d4b;
+  border: 1px solid #526b7b;
+}
+
+.setting-row input {
+  width: 100%;
+  accent-color: #a9d5ed;
+}
+
+#gameScreen {
+  position: fixed;
+  inset: 0;
+  background: #b8cbd5;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  position: absolute;
+  inset: 0;
+}
+
+#gameCanvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.game-title {
+  margin-right: auto;
+  padding: 10px;
+  border-radius: 6px;
+  background: #101820bb;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.game-top button {
+  padding: 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 6px;
+  color: white;
+  background: #101820bb;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#joystickArea {
+  position: absolute;
+  left: 20px;
+  bottom: 25px;
+  width: 145px;
+  height: 145px;
+  z-index: 3;
+  touch-action: none;
+}
+
+#joystickBase {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  left: 10px;
+  top: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff70;
+  background: #182b3880;
+}
+
+#joystickKnob {
+  position: absolute;
+  width: 53px;
+  height: 53px;
+  left: 34px;
+  top: 34px;
+  border-radius: 50%;
+  background: #d8eaf4cc;
+  border: 2px solid white;
+}
+
+.game-hint {
+  position: absolute;
+  right: 15px;
+  bottom: 25px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #10182099;
+  color: white;
+  font-size: 10px;
+  z-index: 2;
+}
+
+.notification {
+  position: fixed;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: #101820ed;
+  color: white;
+  z-index: 20;
+  text-align: center;
+  max-width: 90%;
+}
+
+@media (max-height: 500px) {
+  .logo {
+    font-size: 38px;
+  }
+
+  .subtitle {
+    margin: 8px 0 15px;
+  }
+
+  .menu-button {
+    min-height: 42px;
+  }
+
+  .version {
+    margin-top: 15px;
+  }
+}
